@@ -1387,6 +1387,11 @@ iterRunes:
 						p.setYear()
 					}
 				}
+			case timeWsAMPM:
+				// 2014-04-26 05:24:37 PM +0100
+				if (r == '+' || r == '-') && p.offseti == 0 {
+					p.offseti = i
+				}
 			case timeWsAMPMMaybe:
 				// timeWsAMPMMaybe
 				//   timeWsAMPM
@@ -1686,6 +1691,18 @@ iterRunes:
 				p.set(p.offseti, "-0700")
 			}
 
+		case timeWsAMPM:
+			// 2014-04-26 05:24:37 PM +0100
+			if p.offseti > 0 {
+				switch len(p.datestr) - p.offseti {
+				case 3:
+					p.set(p.offseti, "-07")
+				case 5:
+					p.set(p.offseti, "-0700")
+				case 6:
+					p.set(p.offseti, "-07:00")
+				}
+			}
 		case timeWsOffset:
 			p.set(p.offseti, "-0700")
 		case timeWsOffsetWs:
