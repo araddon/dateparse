@@ -759,3 +759,18 @@ func TestRetryAmbiguousDateWithSwap(t *testing.T) {
 	assert.Equal(t, nil, err)
 	assert.Equal(t, "2014-02-13 04:08:09 +0000 UTC", fmt.Sprintf("%v", ts.In(time.UTC)))
 }
+
+func TestParseFormatUnixTimestamps(t *testing.T) {
+	for _, input := range []string{"1744709364", "1744709364000", "1744709364000000", "1744709364000000000"} {
+		layout, err := ParseFormat(input)
+		assert.Error(t, err, input)
+		assert.Empty(t, layout, input)
+		got, err := ParseAny(input)
+		assert.NoError(t, err)
+		assert.Equal(t, int64(1744709364), got.Unix())
+	}
+
+	layout, err := ParseFormat("20180722105203")
+	assert.NoError(t, err)
+	assert.Equal(t, "20060102150405", layout)
+}
