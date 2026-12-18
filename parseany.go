@@ -212,6 +212,10 @@ func ParseFormat(datestr string, opts ...ParserOption) (string, error) {
 	if err != nil {
 		return "", err
 	}
+	// Unix timestamps are decoded directly and have no time.Parse layout.
+	if p.t != nil {
+		return "", unknownErr(datestr)
+	}
 	_, err = p.parse()
 	if err != nil {
 		return "", err
